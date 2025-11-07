@@ -1,0 +1,37 @@
+import java.util.Scanner;
+public class Exercicio3 {
+    public static int encontrarMax(int a, int b) {
+        int maximo;
+        if (a > b) {
+            maximo = a;
+        } else {
+            maximo = b;
+        }
+        return maximo;
+    }
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int n1, n2, maiorNumero;
+        System.out.println("--- Encontrando o Maior Número (Com If/Else) ---");
+        System.out.print("Digite o primeiro número (n1): ");
+        if (scanner.hasNextInt()) {
+            n1 = scanner.nextInt();
+        } else {
+            System.out.println("Entrada inválida. Usando 0 para n1.");
+            n1 = 0;
+            scanner.next(); // Limpa o buffer
+        }
+        System.out.print("Digite o segundo número (n2): ");
+        if (scanner.hasNextInt()) {
+            n2 = scanner.nextInt();
+        } else {
+            System.out.println("Entrada inválida. Usando 0 para n2.");
+            n2 = 0;
+            scanner.next();
+        }
+        maiorNumero = encontrarMax(n1, n2);
+        System.out.printf("O maior valor entre %d e %d é: %d%n", n1, n2, maiorNumero);
+        scanner.close();
+        System.out.println("\nPrograma principal finalizado.");
+    }
+
