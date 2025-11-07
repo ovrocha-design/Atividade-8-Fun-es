@@ -1,0 +1,33 @@
+import java.util.Scanner;
+public class Exercicio7 {
+    public static long calcularFatorial(int n) {
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+        if (n < 0) {
+            System.out.println("Atenção: Fatorial não é definido para números negativos. Retornando 0.");
+            return 0;
+        }
+        long resultado = 1;
+        for (int i = 2; i <= n; i++) {
+            resultado = resultado * i;
+        }
+        return resultado;
+    }
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int numero;
+        System.out.print("Digite um número inteiro não negativo calculo do fatorial: ");
+        if (scanner.hasNextInt()) {
+            numero = scanner.nextInt();
+            long fatorial = calcularFatorial(numero);
+            if (numero >= 0) {
+                System.out.printf("O fatorial de %d é: %d%n", numero, fatorial);
+            }
+        } else {
+            System.out.println("Entrada inválida. Por favor, digite um número inteiro.");
+        }
+
+        scanner.close();
+    }
+}
