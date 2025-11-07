@@ -1,0 +1,40 @@
+import java.util.Scanner;
+public class Exercicio4 {
+    public static boolean isPar(int numero) {
+        if (numero % 2 == 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int numeroDigitado;
+        String continuar = "s";
+        System.out.println("Digite '0' (zero) para verificar e continuar, ou digite um número negativo para sair.");
+        while (!continuar.equalsIgnoreCase("n")) {
+            System.out.print("\nDigite um número inteiro: ");
+            if (sc.hasNextInt()) {
+                numeroDigitado = sc.nextInt();
+                boolean resultado = isPar(numeroDigitado);
+                if (resultado) {
+                    System.out.printf("O número %d é: **número par**%n", numeroDigitado);
+                } else {
+                    System.out.printf("O número %d é: **número ímpar**%n", numeroDigitado);
+                }
+                System.out.print("Deseja testar outro número? (s/n): ");
+                continuar = sc.next();
+                if (numeroDigitado < 0) {
+                    System.out.println("\nNúmero negativo detectado. Encerrando o programa.");
+                    break;
+                }
+
+            } else {
+                System.out.println("Entrada inválida. Por favor, digite um número inteiro válido.");
+                sc.next();
+                continuar = "s";
+            }
+        }
+        System.out.println("\nPrograma finalizado. Obrigado!");
+        sc.close();
+    }
