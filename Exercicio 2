@@ -1,0 +1,11 @@
+public class Exercicio2 {
+            public static void imprimeNovaMensagem(String nome) {
+                System.out.println("Meu primeiro programa com funcoes e parametro: " + nome);
+            }
+            public static void main(String[] args) {
+                System.out.println("Iniciando o programa principal com parâmetros...");
+                imprimeNovaMensagem("Terra");
+                imprimeNovaMensagem("Fogo");
+                imprimeNovaMensagem("Ar");
+            }
+        }
