@@ -1,0 +1,56 @@
+import java.util.Scanner;
+public class Exercicio5 {
+    public static String exibirDiaSemana(int diaNumero) {
+        String dia;
+        switch (diaNumero) {
+            case 1:
+                dia = "Domingo";
+                break;
+            case 2:
+                dia = "Segunda-feira";
+                break;
+            case 3:
+                dia = "Terça-feira";
+                break;
+            case 4:
+                dia = "Quarta-feira";
+                break;
+            case 5:
+                dia = "Quinta-feira";
+                break;
+            case 6:
+                dia = "Sexta-feira";
+                break;
+            case 7:
+                dia = "Sábado";
+                break;
+            default:
+                dia = "Dia da semana inválido";
+                break;
+        }
+        return dia;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int numeroDigitado;
+        String continuar = "s";
+        System.out.println("--- Conversor de Número para Dia da Semana ---");
+        while (continuar.equalsIgnoreCase("s")) {
+            System.out.print("\nDigite um número de 1 a 7: ");
+            if (sc.hasNextInt()) {
+                numeroDigitado = sc.nextInt();
+                String resultadoDia = exibirDiaSemana(numeroDigitado);
+                System.out.println("Resultado: " + resultadoDia);
+
+            } else {
+                System.out.println("Entrada inválida. Por favor, digite um número inteiro.");
+                sc.next(); // Limpa o buffer
+            }
+            System.out.print("\nDeseja testar outro número? (s/n): ");
+            continuar = sc.next();
+        }
+        System.out.println("\nPrograma encerrado. Até mais!");
+        sc.close();
+    }
+}
