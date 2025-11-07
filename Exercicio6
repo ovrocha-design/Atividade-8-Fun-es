@@ -1,0 +1,62 @@
+public class Exercicio6 {
+    public static int encontrarMaximo(int[] vetor) {
+        if (vetor == null || vetor.length == 0) {
+            throw new IllegalArgumentException("O vetor não pode ser nulo ou vazio.");
+        }
+        int max = vetor[0];
+        for (int i = 1; i < vetor.length; i++) {
+            if (vetor[i] > max) {
+                max = vetor[i];
+            }
+        }
+        return max;
+    }
+    public static int encontrarMinimo(int[] vetor) {
+        if (vetor == null || vetor.length == 0) {
+            throw new IllegalArgumentException("O vetor não pode ser nulo ou vazio.");
+        }
+        int min = vetor[0];
+        for (int i = 1; i < vetor.length; i++) {
+            if (vetor[i] < min) {
+                min = vetor[i];
+            }
+        }
+        return min;
+    }
+    public static double calcularMediaMaxMin(int[] vetor) {
+
+        try {
+            int max = encontrarMaximo(vetor);
+            int min = encontrarMinimo(vetor);
+            double media = (double) (max + min) / 2.0;
+            return media;
+        } catch (IllegalArgumentException e) {
+            System.err.println("Erro ao calcular a média: Vetor inválido.");
+            return 0.0;
+        }
+    }
+
+    public static void main(String[] args) {
+        // Vetor de teste
+        int[] numerosTeste = {10, 50, 5, 20, 100, 15};
+
+        System.out.println("--- Testando Funções de Análise de Vetor ---");
+        System.out.print("Vetor de entrada: {");
+        for (int i = 0; i < numerosTeste.length; i++) {
+            System.out.print(numerosTeste[i] + (i < numerosTeste.length - 1 ? ", " : ""));
+        }
+        System.out.println("}");
+
+        try {
+            int max = encontrarMaximo(numerosTeste);
+            System.out.println("\nResultado (a) - Máximo: " + max);
+            int min = encontrarMinimo(numerosTeste);
+            System.out.println("Resultado (b) - Mínimo: " + min);
+            double media = calcularMediaMaxMin(numerosTeste);
+            System.out.printf("Resultado (c) - Média ((%d + %d) / 2): %.2f%n", max, min, media);
+
+        } catch (IllegalArgumentException e) {
+           
+        }
+    }
+}
